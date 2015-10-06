@@ -1,0 +1,1 @@
+This project contains code and data associated with Tim McKay's Practical Learning Analytics MOOC. Below is a short data dictionary as well as some description of the functions built into the code.
