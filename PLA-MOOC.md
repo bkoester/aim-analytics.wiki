@@ -1,7 +1,7 @@
 This project contains code and data associated with Tim McKay's Practical Learning Analytics MOOC. The analysis is all executed in R. Opening each R file (that is, the code) allows one to see descriptions of the expected inputs and the functions in more detail. Below is a short data dictionary as well as some description of the main-level functions; additional subroutines are part of each R file, and come with descriptions of each function that can be viewed by opening the file. 
 
 ## Code
-Once you have a local copy of these .R files, you can cut-and-paste the commands (in gray) below. You'll need to change the paths (e.g. "~/aim-analytics/PLA-MOOC/) to reflect your local organization.
+Once you have a local copy of these .R files, you can cut-and-paste the commands (in gray) below. You'll need to change the paths (e.g. "~/aim-analytics/PLA-MOOC/) to reflect your local organization. Note that we also make use of R packages `gplots, treemap,` and `optmatch` which are automatically called using `library()` in R, but must be [installed from the command line](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/install.packages.html) or [Rstudio](https://www.youtube.com/watch?v=u1r5XTqrCTQ) locally if they are not already.
 
 **`grade.penalty.module.R`**: This does course-by-course grade penalty analysis, exploring in which courses grade penalties are large and for which students they are large. It also has options to using regression and matching to try to isolate particular effects. _Ex: What is the grade penalty in Physics 135 and is it different between genders? Are there differences after matching or regression?_ Note that this makes use of the `optmatch` package. Run these commands in R (replacing the paths as needed!):
 
