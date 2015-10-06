@@ -1,22 +1,24 @@
-This project contains code and data associated with Tim McKay's Practical Learning Analytics MOOC. Below is a short data dictionary as well as some description of the functions built into the code. Opening each R file (that is, the code) also contains descriptions of the expected inputs and the functions in more detail.
+This project contains code and data associated with Tim McKay's Practical Learning Analytics MOOC. The analysis is all executed in R. Opening each R file (that is, the code) allows one to see descriptions of the expected inputs and the functions in more detail. Below is a short data dictionary as well as some description of the main-level functions; additional subroutines are part of each R file, and come with descriptions of each function that can be viewed by opening the file. 
 
 ## Code
+Once you have a local copy of these .R files, you can cut-and-paste the commands (in gray) below. You'll need to change the paths (e.g. "~/aim-analytics/PLA-MOOC/) to reflect your local organization.
+
 **`grade.penalty.module.R`**: This does course-by-course grade penalty analysis, exploring in which courses grade penalties are large and for which students they are large. It also has options to using regression and matching to try to isolate particular effects. _Ex: What is the grade penalty in Physics 135 and is it different between genders? Are there differences after matching or regression?_ Note that this makes use of the `optmatch` package. Run these commands in R (replacing the paths as needed!):
 
 1. `R> sr <- read.csv("~/aim-analytics/PLA-MOOC/student.record.csv")`
 2. `R> sc <- read.csv("~/aim-analytics/PLA-MOOC/student.course.csv")`
 3. `R> source('~/aim-analytics/PLA-MOOC/grade.penalty.module.R')`
-4. `R> out <- grade.penalty(sr,sc,'PHYSICS',135,GROUP='GENDER',REGRESSION=TRUE,MATCHING=TRUE)`
+4. `R> out <- grade.penalty(sr,sc,'PHYSICS',135,GROUP='GENDER',REGRESSION=TRUE,MATCHING=TRUE,PDF=FALSE)`
 
 **`course.persistence.module.R`**: This does course-to-course persistence analysis: given the grade a student received in a course, what is the probability they took another course?. _Ex: What is the probability that a student that got a B in Physics 140 (Physics I) later took Physics 240 (Physics II)?_ Run these commands in R (replacing the paths as needed!):
 
 1. `R> sr <- read.csv("~/aim-analytics/PLA-MOOC/student.record.csv")`
 2. `R> sc <- read.csv("~/aim-analytics/PLA-MOOC/student.course.csv")`
 3. `R> source('~/aim-analytics/PLA-MOOC/course.persistence.module.R')`
-4. `R> hh <- course.persistence.setup(sr,sc,'PHYSICS','PHYSICS',140,240,TITLE='Physics 140 -- > 240: Gender')`
+4. `R> hh <- course.persistence.setup(sr,sc,'PHYSICS','PHYSICS',140,240,TITLE='Physics 140 -- > 240: Gender',PDF=TRUE)`
 5. `R> hh <- course.persistence.setup(sr,sc,'PHYSICS','PHYSICS',140,240,TYPE='MAJOR1_DEPT',
                                                GROUP1='Physics Department',GROUP2='Chemistry Department',
-                                               TITLE='Physics 140 -- > 240: MAJOR')`
+                                               TITLE='Physics 140 -- > 240: MAJOR',PDF=FALSE)`
 
 **`course.pathways.treemaps.R`**: This asks two sets of questions. First, for some course of interest, which courses did students take before, during, and after that course and what kinds of grades did they get? And second, what were the eventual majors of those students? _Ex: What courses did students take before, during, and after Physics 140, and what were there eventual majors? This makes use of the `treemap` package._ Run these commands in R (replacing the paths as needed!):
 
